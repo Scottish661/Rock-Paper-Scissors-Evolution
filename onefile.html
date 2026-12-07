@@ -77,7 +77,25 @@ for (let i = 0; i < gameDrinks.length; i++) {
   for (let j = 1; j <= wins; j++) {
     let calculate = (i + j) % gameDrinks.length;
     rules[gameDrinks[i]].push(gameDrinks[calculate])}};
-  <script src="play.js"></script>
+function play(move){
+  const cm = gameDrinks[Math.floor(Math.random() * gameDrinks.length)]
+  let r = ""
+  if (move === cm){
+    r = "tie"
+    score.Ties++
+  }
+  else if (rules[move].includes(cm)){
+    r = "You Win"
+    score.Wins++
+  }
+  else{
+    r = "You Lose"
+    score.Losses++
+  }
+  localStorage.setItem('score', JSON.stringify(score))
+ h.textContent = `you chose ${move}, computer chose ${cm}, ${r}\n` +`Wins: 
+ ${score.Wins} | Losses: ${score.Losses} | Ties: ${score.Ties}`}
+  for (let drink in rules) { show_rules.innerHTML += `${drink} → ${rules[drink].join(", ")}<br>`};
   <script src="reset.js"></script>
   <script src="make.js"></script>
    </script>
