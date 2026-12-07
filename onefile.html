@@ -42,6 +42,7 @@
   <button onclick="resetGame()">New Game</button>
   <button id="button"></button>
   <input type="color" id="input" onchange="ChangeColor()">
+    <script>
 let button = document.getElementById("button");
 let gameDrinks;
   let h = document.getElementById("h");
@@ -65,7 +66,18 @@ if (window.matchMedia("(max-width: 600px)").matches) {
 } else {
     gameDrinks = drinks;
 }
-  <script src="rules.js"></script>
+for (let i = gameDrinks.length - 1; i > 0; i--) {
+  let random = Math.floor(Math.random() * (i + 1));
+  [gameDrinks[i], gameDrinks[random]] =
+  [gameDrinks[random], gameDrinks[i]];}
+const rules = {};
+let wins = (gameDrinks.length - 1) / 2;
+for (let i = 0; i < gameDrinks.length; i++) {
+  rules[gameDrinks[i]] = [];
+  for (let j = 1; j <= wins; j++) {
+    let calculate = (i + j) % gameDrinks.length;
+    rules[gameDrinks[i]].push(gameDrinks[calculate])}};
+    </script>
   <script src="play.js"></script>
   <script src="reset.js"></script>
   <script src="make.js"></script>
