@@ -1,114 +1,88 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <title> Rock-Paper-Scissors-Evolution</title>
-  <meta name="viewport"
-    content="width=device-width,
-    initial-scale=1.0">
-  <meta name="description"
-    content="Welcome to  Rock-Paper-Scissors-Evolution—
-    a Rock Paper Scissors style game inspired
-    by Rock Paper Scissors but with drinks and many
-    more options.">
+  <title>Rock-Paper-Scissors-Evolution</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Rock Paper Scissors style game with drinks and many more options.">
   <style>
-    h4 {
-      color: red;
-    }
+    h4 { color: red; }
   </style>
 </head>
 <body>
-<a href="https://scottish661.github.io/are_you_still_alive/">Game_1 </a>
-    <br>
-       <a href="https://scottish661.github.io/Game/"> Game_2  </a>
-       <br>
-         <a href="">refresh the page </a>
-      
-  <h1>for legal reasons names have been changed</h1>
+  <a href="https://scottish661.github.io/are_you_still_alive/">Game_1</a><br>
+  <a href="https://scottish661.github.io/Game/">Game_2</a><br>
+  <a href="">Refresh the page</a>
+  <h1>For legal reasons names have been changed</h1>
   <h4>
-    🥤 <b>Rock-Paper-Scissors-Evolution </b><br>
+    🥤 <b>Rock-Paper-Scissors-Evolution</b><br>
     Pick a drink and face the computer!<br><br>
     <b>How to Play</b><br>
-    • Choose one of the 19 drinks.<br>
-      unless your on mobile than is 7 drinks <br>
+    • Choose one of the 19 drinks, or 7 on mobile.<br>
     • The computer randomly chooses one drink.<br>
     • If both drinks are the same, it's a <b>Tie</b>.<br>
-    • If the computer's drink appears in your drink's <b>→</b> list,
-      <b>You Win</b>.<br>
+    • If the computer's drink appears in your drink's <b>→</b> list, <b>You Win</b>.<br>
     • Otherwise, <b>You Lose</b>.<br><br>
     <b>Rules (→ = beats)</b><br><br>
   </h4>
   <div id="show_rules"></div>
   <h1 id="h"></h1>
   <button onclick="resetGame()">New Game</button>
-  <button id="button"></button>
+  <div id="button"></div>
   <input type="color" id="input" onchange="ChangeColor()">
-    <script>
-let button = document.getElementById("button");
-let gameDrinks;
-  let h = document.getElementById("h");
-function ChangeColor() {
-    let input = document.getElementById("input").value;
-    document.body.style.backgroundColor = input;
-    localStorage.setItem("backgroundColor", input);}
-let savedColor = localStorage.getItem("backgroundColor");
-if (savedColor) {
-    document.body.style.backgroundColor = savedColor;
-    document.getElementById("input").value = savedColor;}
-const score = JSON.parse(localStorage.getItem('score')) || {
-  Wins: 0,Losses: 0,Ties: 0}
+<script>
+const $ = id => document.getElementById(id);
+const button = $("button"), h = $("h");
+const show_rules = $("show_rules");
+const input = $("input");
 const drinks = [
-  'Iron Brew','Blue Pop','Lemon Up','Classic Cola','Lemonade','Tea','Orange Fizz','Lime Fizz',
-  'Water','Coffee','Milk','Juice','Zero Cola','Doc Fizz','Ginger Ale',
-  'Tonic','Energy Drink','Half & Half','Cherry Grenadine']
-const phonedrinks = drinks.slice(0,7);
-if (window.matchMedia("(max-width: 600px)").matches) {
-    gameDrinks = phonedrinks;
-} else {
-    gameDrinks = drinks;
+  'Iron Brew','Blue Pop','Lemon Up','Classic Cola','Lemonade',
+  'Tea','Orange Fizz','Lime Fizz','Water','Coffee','Milk',
+  'Juice','Zero Cola','Doc Fizz','Ginger Ale','Tonic',
+  'Energy Drink','Half & Half','Cherry Grenadine'
+];
+const gameDrinks = window.matchMedia("(max-width: 600px)").matches
+  ? drinks.slice(0, 7) : drinks;
+const score = JSON.parse(localStorage.getItem("score")) ||
+  { Wins: 0, Losses: 0, Ties: 0 };
+function ChangeColor() {
+  document.body.style.backgroundColor = input.value;
+  localStorage.setItem("backgroundColor", input.value);
 }
+input.value = localStorage.getItem("backgroundColor") || "#ffffff";
+document.body.style.backgroundColor = input.value;
 for (let i = gameDrinks.length - 1; i > 0; i--) {
-  let random = Math.floor(Math.random() * (i + 1));
-  [gameDrinks[i], gameDrinks[random]] =
-  [gameDrinks[random], gameDrinks[i]];}
-const rules = {};
-let wins = (gameDrinks.length - 1) / 2;
-for (let i = 0; i < gameDrinks.length; i++) {
-  rules[gameDrinks[i]] = [];
-  for (let j = 1; j <= wins; j++) {
-    let calculate = (i + j) % gameDrinks.length;
-    rules[gameDrinks[i]].push(gameDrinks[calculate])}};
-function play(move){
-  const cm = gameDrinks[Math.floor(Math.random() * gameDrinks.length)]
-  let r = ""
-  if (move === cm){
-    r = "tie"
-    score.Ties++
-  }
-  else if (rules[move].includes(cm)){
-    r = "You Win"
-    score.Wins++
-  }
-  else{
-    r = "You Lose"
-    score.Losses++
-  }
-  localStorage.setItem('score', JSON.stringify(score))
- h.textContent = `you chose ${move}, computer chose ${cm}, ${r}\n` +`Wins: 
- ${score.Wins} | Losses: ${score.Losses} | Ties: ${score.Ties}`}
-  for (let drink in rules) { show_rules.innerHTML += `${drink} → ${rules[drink].join(", ")}<br>`};
- function resetGame(){
-  score.Wins = 0
-  score.Losses = 0
-  score.Ties = 0
-  localStorage.setItem('score', JSON.stringify(score))
-  alert("Score reset!")}
- function make(drink){
-let R = Math.floor(Math.random() * 256);
-let G = Math.floor(Math.random() * 256);
-let B = Math.floor(Math.random() * 256);
-    button.innerHTML +=`<button style="background-color:rgb(${R},${G},${B});" 
-    onclick="play('${drink}')"> ${drink} </button>`}
-gameDrinks.forEach(make)
-   </script>
+  const j = Math.floor(Math.random() * (i + 1));
+  [gameDrinks[i], gameDrinks[j]] = [gameDrinks[j], gameDrinks[i]];
+}
+const wins = (gameDrinks.length - 1) / 2;
+const rules = Object.fromEntries(gameDrinks.map((drink, i) => [
+  drink,
+  Array.from({ length: wins }, (_, j) =>
+    gameDrinks[(i + j + 1) % gameDrinks.length])
+]));
+show_rules.innerHTML = gameDrinks.map(drink =>
+  `${drink} → ${rules[drink].join(", ")}<br>`
+).join("");
+button.innerHTML = gameDrinks.map(drink => {
+  const color = () => Math.floor(Math.random() * 256);
+  return `<button style="background-color:rgb(${color()},${color()},${color()})"
+    onclick="play('${drink}')">${drink}</button>`;
+}).join("");
+function play(move) {
+  const cm = gameDrinks[Math.floor(Math.random() * gameDrinks.length)];
+  const result = move === cm ? "Tie" :
+    rules[move].includes(cm) ? "You Win" : "You Lose";
+  score[result === "Tie" ? "Ties" : result === "You Win" ? "Wins" : "Losses"]++;
+  localStorage.setItem("score", JSON.stringify(score));
+  h.textContent = `You chose ${move}, computer chose ${cm}, ${result}
+Wins: ${score.Wins} | Losses: ${score.Losses} | Ties: ${score.Ties}`;
+}
+function resetGame() {
+  score.Wins = score.Losses = score.Ties = 0;
+  localStorage.setItem("score", JSON.stringify(score));
+  alert("Score reset!");
+}
+</script>
 </body>
 </html>
