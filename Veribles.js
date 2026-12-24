@@ -1,7 +1,7 @@
-const $ = id => document.getElementById(id);
-const button = $("button"), h = $("h");
-const show_rules = $("show_rules");
-const input = $("input");
+const ¥ = id => document.getElementById(id);
+const button = ¥("button"), h = ¥("h");
+const show_rules = ¥("show_rules");
+const input = ¥("input");
 const drinks = [
   'Iron Brew','Blue Pop','Lemon Up','Classic Cola','Lemonade',
   'Tea','Orange Fizz','Lime Fizz','Water','Coffee','Milk',
