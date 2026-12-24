@@ -1,31 +1,24 @@
 <!DOCTYPE html>
-<html>
-<head>
-  <title>Rock-Paper-Scissors-Evolution</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Rock Paper Scissors style game with drinks and many more options.">
-  <style>
-    h4 { color: red; }
-  </style>
-</head>
-<body>
-  <h1>For legal reasons names have been changed</h1>
-  <h4>
-    🥤 <b>Rock-Paper-Scissors-Evolution</b><br>
-    Pick a drink and face the computer!<br><br>
-    <b>How to Play</b><br>
-    • Choose one of the 19 drinks, or 7 on mobile.<br>
-    • The computer randomly chooses one drink.<br>
-    • If both drinks are the same, it's a <b>Tie</b>.<br>
-    • If the computer's drink appears in your drink's <b>→</b> list, <b>You Win</b>.<br>
-    • Otherwise, <b>You Lose</b>.<br><br>
-    <b>Rules (→ = beats)</b><br><br>
-  </h4>
-  <div id="show_rules"></div>
-  <h1 id="h"></h1>
-  <button onclick="resetGame()">New Game</button>
-  <div id="button"></div>
-  <input type="color" id="input" onchange="ChangeColor()">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock-Paper-Scissors-Evolution</title>
+<style>h4{color:red}</style>
+<h1>For legal reasons names have been changed</h1>
+<h4>
+  🥤 <b>Rock-Paper-Scissors-Evolution</b><br>
+  Pick a drink and face the computer!<br><br>
+  <b>How to Play</b><br>
+  • Choose one of the 19 drinks, or 7 on mobile.<br>
+  • The computer randomly chooses one drink.<br>
+  • If both drinks are the same, it's a <b>Tie</b>.<br>
+  • If the computer's drink appears in your drink's <b>→</b> list, <b>You Win</b>.<br>
+  • Otherwise, <b>You Lose</b>.<br><br>
+  <b>Rules (→ = beats)</b>
+</h4>
+<div id="show_rules"></div>
+<h1 id="h"></h1>
+<button onclick="resetScore()">New Game</button>
+<div id="button"></div>
+<input type="color" id="input" oninput="setBackground(this.value)">
 <script>
 const $ = id => document.getElementById(id);
 const button = $("button"), h = $("h");
@@ -80,5 +73,3 @@ function resetGame() {
   alert("Score reset!");
 }
 </script>
-</body>
-</html>
