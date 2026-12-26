@@ -3,58 +3,41 @@
 <title>Rock-Paper-Scissors-Evolution</title>
 <style>h4{color:red}</style>
 <h1>For legal reasons names have been changed</h1>
-<h4>
-  🥤 <b>Rock-Paper-Scissors-Evolution</b><br>
-  Pick a drink and face the computer!<br><br>
-  <b>How to Play</b><br>
-  • Choose one of the 19 drinks, or 7 on mobile.<br>
-  • The computer randomly chooses one drink.<br>
-  • If both drinks are the same, it's a <b>Tie</b>.<br>
-  • If the computer's drink appears in your drink's <b>→</b> list, <b>You Win</b>.<br>
-  • Otherwise, <b>You Lose</b>.<br><br>
-  <b>Rules (→ = beats)</b>
-</h4>
+<h4>🥤 <b>Rock-Paper-Scissors-Evolution</b><br>
+Pick a drink and face the computer!<br><br>
+<b>How to Play</b><br>
+• Choose one of the 19 drinks, or 7 on mobile.<br>
+• The computer randomly chooses one drink.<br>
+• If both drinks are the same, it's a <b>Tie</b>.<br>
+• If the computer's drink appears in your drink's <b>→</b> list, <b>You Win</b>.<br>
+• Otherwise, <b>You Lose</b>.<br><br>
+<b>Rules (→ = beats)</b></h4>
 <div id="show_rules"></div>
 <h1 id="h"></h1>
 <button onclick="resetGame()">New Game</button>
 <div id="button"></div>
 <input type="color" id="input" oninput="ChangeColor(this.value)">
 <script>
-const $ = id => document.getElementById(id);
-const button = $("button"), h = $("h");
-const show_rules = $("show_rules");
-const input = $("input");
-const drinks = ['Iron Brew','Blue Pop','Lemon Up','Classic Cola','Lemonade','Tea','Orange Fizz','Lime Fizz','Water','Coffee','Milk','Juice','Zero Cola','Doc Fizz','Ginger Ale','Tonic','Energy Drink','Half & Half','Cherry Grenadine'].slice(0,innerWidth <= 600 ? 7:19)
-const score = JSON.parse(localStorage.score || {Wins: 0, Losses: 0, Ties: 0 };
-const ChangeColor = color => 
-document.body.style.background = input.value = localStorage.ChangeColor = color;
-drinks.sort(() => Math.random() - .5)
-const wins = (drinks.length - 1) / 2;
-const rules = Object.fromEntries(drinks.map((drink, i) => [
-  drink,
-  Array.from({ length: wins }, (_, j) =>
-    drinks[(i + j + 1) % drinks.length])
-]));
-show_rules.innerHTML = drinks.map(drink =>
-  `${drink} → ${rules[drink].join(", ")}<br>`
-).join("");
-button.innerHTML = drinks.map(drink => {
-  const color = () => Math.floor(Math.random() * 256);
-  return `<button style="background-color:rgb(${color()},${color()},${color()})"
-    onclick="play('${drink}')">${drink}</button>`;
-}).join("");
-function play(move) {
-  const cm = drinks[Math.floor(Math.random() * drinks.length)];
-  const result = move === cm ? "Tie" :
-    rules[move].includes(cm) ? "You Win" : "You Lose";
-  score[result === "Tie" ? "Ties" : result === "You Win" ? "Wins" : "Losses"]++;
-  localStorage.score = JSON.stringify(score);
-  h.textContent = `You chose ${move}, computer chose ${cm}, ${result}
+const $=id=>document.getElementById(id),
+button=$("button"),h=$("h"),show_rules=$("show_rules"),input=$("input"),
+drinks=['Iron Brew','Blue Pop','Lemon Up','Classic Cola','Lemonade','Tea','Orange Fizz','Lime Fizz','Water','Coffee','Milk','Juice','Zero Cola','Doc Fizz','Ginger Ale','Tonic','Energy Drink','Half & Half','Cherry Grenadine'].slice(0,innerWidth<=600?7:19),
+score=JSON.parse(localStorage.score||'null')||{Wins:0,Losses:0,Ties:0};
+drinks.sort(()=>Math.random()-.5);
+const wins=(drinks.length-1)/2,
+rules=Object.fromEntries(drinks.map((drink,i)=>[drink,drinks.slice(i+1).concat(drinks.slice(0,i)).slice(0,wins)])),
+ChangeColor=color=>document.body.style.background=input.value=localStorage.ChangeColor=color;
+show_rules.innerHTML=drinks.map(drink=>`${drink} → ${rules[drink].join(", ")}<br>`).join("");
+button.innerHTML=drinks.map(drink=>`<button style="background:rgb(${Array.from({length:3},()=>Math.random()*256|0)})" onclick="play('${drink}')">${drink}</button>`).join("");
+function play(move){
+const computer=drinks[Math.random()*drinks.length|0],result=move===computer?'Tie':rules[move].includes(computer)?'You Win':'You Lose';
+score[result==='Tie'?'Ties':result==='You Win'?'Wins':'Losses']++;
+localStorage.score=JSON.stringify(score);
+h.textContent=`You chose ${move}, computer chose ${computer}, ${result}
 Wins: ${score.Wins} | Losses: ${score.Losses} | Ties: ${score.Ties}`;
 }
-function resetGame() {
-  score.Wins = score.Losses = score.Ties = 0;
-  localStorage.setItem("score", JSON.stringify(score));
-  alert("Score reset!");
-  }
+function resetGame(){
+Object.keys(score).forEach(key=>score[key]=0);
+localStorage.score=JSON.stringify(score);
+h.textContent="Score reset!";
+}
 </script>
